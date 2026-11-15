@@ -1,6 +1,6 @@
 # Registre Immobilier
 
-Application de gestion locative (cours, maisons, loyers, dépenses, quittances, relances)
+Application de gestion locative (cours, maisons, loyers, dépenses, quittances, relances, avis d'échéance, mises en demeure)
 sous forme d'une page web unique et autonome (`index.html`).
 
 ## Déploiement sur GitHub Pages
