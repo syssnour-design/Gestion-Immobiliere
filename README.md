@@ -44,6 +44,10 @@ Une fois installée, l'application s'ouvre en plein écran et fonctionne sans co
 
 **Attention aux données.** Elles sont stockées sur l'appareil. Sur iPhone et iPad, l'application installée a un stockage distinct de Safari : exportez une sauvegarde depuis Safari puis importez-la dans l'application installée. Faites une sauvegarde régulière (menu Sauvegarde).
 
+## Auteur
+
+Application développée par Mamadou Sissao, consultant : msissao.consulting@gmail.com.
+
 ## Avertissements
 
 - Les modèles de contrat de bail et d'état des lieux doivent être validés par un juriste ou un notaire avant usage.

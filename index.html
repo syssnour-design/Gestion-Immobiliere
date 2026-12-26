@@ -446,7 +446,7 @@ function renderLanding() {
       return '<div class="yl-card"><h4>' + x[0] + '</h4><p>' + x[1] + '</p></div>'; }).join('') + '</div>';
   h += '<div class="section-head" style="margin-top:26px;"><h3>Offres</h3></div><div class="yl-grid">' + PLANS.map(function (p) {
     return '<div class="yl-card"><h4>' + esc(p.nom) + '</h4><div class="yl-price">' + esc(p.prix) + '</div><ul>' + p.pts.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>'; }).join('') + '</div>';
-  h += '<p style="color:var(--ink-faint);font-size:12px;margin-top:22px;text-align:center;">Yelley Immobilier &middot; les données de chaque organisation sont enregistrées de façon chiffrée dans ce navigateur.</p></div>';
+  h += '<p style="color:var(--ink-faint);font-size:12px;margin-top:22px;text-align:center;">Yelley Immobilier &middot; les données de chaque organisation sont enregistrées de façon chiffrée dans ce navigateur.<br>Développé par Mamadou Sissao &middot; <a href="mailto:msissao.consulting@gmail.com">msissao.consulting@gmail.com</a></p></div>';
   return h;
 }
 function orgLabel() {
@@ -5987,7 +5987,7 @@ function chnDemo(todayIso, proprietaireId, store) {
 
 
 /* ===================== INSTALLATION (PWA) ===================== */
-var PWA = { evt: null, aide: false, version: '2026.12.26' };
+var PWA = { evt: null, aide: false, version: '2026.12.26b' };
 function pwaStandalone() {
   try { return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; } catch (e) { return false; }
 }
@@ -6382,6 +6382,7 @@ function renderAide() {
   html += '<div class="section-head" style="margin-top:26px;"><h2>Besoin d\'aller plus loin ?</h2></div><div class="yl-grid">' +
     '<div class="yl-card"><h4>Manuel utilisateur</h4><p>Le manuel complet (Word) accompagne l\'application : captures, procédures et cas pratiques.</p></div>' +
     '<div class="yl-card"><h4>Contacter votre administrateur</h4><p>Pour un mot de passe, un rôle ou un changement d\'offre, adressez-vous à l\'administrateur de votre organisation.</p></div>' +
+    '<div class="yl-card"><h4>À propos</h4><p>Yelley Immobilier est développé par Mamadou Sissao, consultant. Une question, une suggestion ou un besoin de formation : <a href="mailto:msissao.consulting@gmail.com">msissao.consulting@gmail.com</a>.</p></div>' +
     '<div class="yl-card"><h4>Informations de diagnostic</h4><p>Copiez l\'état de votre espace (offre, rôle, navigateur) pour le joindre à une demande d\'assistance. Aucune donnée de locataire n\'est incluse.</p><div style="margin-top:10px;"><button class="btn btn-sm" onclick="gdDiag()">Copier</button></div></div></div>';
   ui.aideTopic = null;
   return html;
@@ -6436,7 +6437,7 @@ function render() {
   var html = renderTopbar() + '<div class="section">' + content + '</div>';
   if (flag) html += '<div class="save-flag no-print">' + esc(flag) + '</div>';
   html += '<footer class="hint no-print">Yelley Immobilier &middot; ' +
-    (IN_CLAUDE ? 'données propres à cet artefact' : 'données enregistrées localement dans ce navigateur') + pwaPied() + '</footer>';
+    (IN_CLAUDE ? 'données propres à cet artefact' : 'données enregistrées localement dans ce navigateur') + pwaPied() + '<br>Développé par Mamadou Sissao &middot; <a href="mailto:msissao.consulting@gmail.com">msissao.consulting@gmail.com</a></footer>';
   html += renderQuittanceModal();
   html += renderRelanceModal();
   html += renderAvisModal();

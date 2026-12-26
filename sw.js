@@ -1,6 +1,6 @@
 /* Yelley Immobilier - service worker : installation et fonctionnement hors ligne.
    Les données de l'utilisateur ne passent jamais par ici : elles restent dans le stockage local de l'appareil. */
-var VERSION = 'yelley-v9-2026-12-26';
+var VERSION = 'yelley-v10-2026-12-26';
 var CORE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192-v2.png', 'icons/icon-512-v2.png', 'icons/icon-maskable-512-v2.png', 'icons/apple-touch-icon-v2.png', 'icons/favicon-32-v2.png'];
 var CDN = ['https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',
   'https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap'];
