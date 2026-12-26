@@ -1,58 +1,50 @@
-# Registre Immobilier
+# Yelley Immobilier
 
-Application de gestion locative (cours, maisons, loyers, dépenses, quittances, relances, avis d'échéance, mises en demeure)
-sous forme d'une page web unique et autonome (`index.html`).
+Application web de gestion locative et de suivi de construction, en une seule page autonome (`index.html`).
+Les données restent dans le navigateur de l'utilisateur, chiffrées avec les mots de passe des comptes. Aucun serveur n'est nécessaire.
+
+## Modules
+
+- **Propriétaires, cours et maisons** : registre, locataires, loyers, modalité de paiement (d'avance ou à terme échu) et jour d'échéance.
+- **Quittances** individuelles ou groupées, avec les dépenses liées.
+- **Relances, avis d'échéance et mises en demeure** (PDF ou WhatsApp).
+- **Contrats de bail et états des lieux** (loi n° 2019-576), par maison ou par cour, avec duplication des lignes et gestion des fins de contrat.
+- **Chantiers de construction** : budget par étape, rubriques et sous-rubriques de dépenses créées par l'utilisateur, suivi des travaux (tâches, avancement, planning), dépenses, journal de chantier, tableau de bord, exports PDF et Excel.
+- **États périodiques** par propriétaire, **sauvegarde chiffrée**, **organisations** multiples, **accès** par rôles (administrateur, gestionnaire, lecteur), **guide** et **aide**.
+- **Démonstration** : l'organisation de démonstration (identifiant `demo`, mot de passe `Demo2026!`) contient 3 ans de données fictives et un chantier fictif.
 
 ## Déploiement sur GitHub Pages
 
-1. Créez un nouveau dépôt sur GitHub (public ou privé).
-2. Ajoutez ce fichier `index.html` (et ce `README.md`) à la racine du dépôt,
-   puis validez (commit) et poussez (push) sur la branche `main`.
-3. Dans le dépôt : **Settings → Pages**.
-4. Sous **Build and deployment**, choisissez **Source : Deploy from a branch**,
-   puis **Branch : main** et dossier **/ (root)**. Enregistrez.
-5. Au bout de 1 à 2 minutes, le site est en ligne à l'adresse :
-   `https://<votre-nom-utilisateur>.github.io/<nom-du-depot>/`
+Le dépôt contient tout ce qu'il faut à la racine :
 
-## Installation sur téléphone (Android / iOS)
+| Fichier | Rôle |
+| --- | --- |
+| `index.html` | l'application |
+| `manifest.webmanifest` | déclaration de l'application installable (nom, couleurs, icônes, raccourcis) |
+| `sw.js` | service worker : fonctionnement hors connexion et installation |
+| `icons/` | icônes 192 et 512 px, icône « maskable », icône iPhone, favicon |
 
-Une fois le site en ligne, ouvrez son adresse dans Chrome (Android) ou Safari
-(iPhone), puis :
-- **Android (Chrome)** : menu ⋮ → *Installer l'application* (ou *Ajouter à
-  l'écran d'accueil*).
-- **iPhone (Safari)** : bouton de partage → *Sur l'écran d'accueil*.
+1. Placez ces fichiers à la racine de la branche `main`.
+2. Dans le dépôt : **Settings → Pages → Build and deployment → Deploy from a branch**, branche `main`, dossier `/ (root)`.
+3. L'adresse est de la forme `https://<compte>.github.io/<dépôt>/`.
 
-## Fonctionnement des données — important
+Tous les chemins sont relatifs : l'application fonctionne dans un sous-dossier de GitHub Pages.
 
-Cette version est **autonome** : elle ne dépend plus de Claude. Les données
-(cours, maisons, loyers, réparations, quittances) sont enregistrées dans le
-**stockage local du navigateur** utilisé pour ouvrir la page.
+## Installation sur téléphone et ordinateur
 
-Conséquences à connaître :
-- Les données restent sur **cet appareil et ce navigateur uniquement** — elles
-  ne sont pas partagées automatiquement entre votre téléphone et votre
-  ordinateur, par exemple.
-- Vider le cache / les données du navigateur, ou désinstaller l'application,
-  **efface les données**.
-- Pensez à exporter régulièrement vers Excel (bouton en haut de l'application)
-  pour conserver une sauvegarde en dehors du navigateur.
+L'installation exige une adresse en **https** (GitHub Pages convient). Le bouton **Installer** apparaît en haut de l'écran.
 
-## Relances des loyers impayés
+- **Android (Chrome)** : menu ⋮, puis « Installer l'application ».
+- **iPhone et iPad (Safari)** : bouton Partager, puis « Sur l'écran d'accueil ».
+- **Windows, Linux, ChromeOS (Chrome ou Edge)** : icône d'installation dans la barre d'adresse.
+- **Mac (Safari 17 ou plus récent)** : Fichier, puis « Ajouter au Dock ».
 
-L'onglet **Relances** liste les locataires en retard (loyer dû au plus tard le 10 du mois,
-réglable) avec les mois impayés, et génère des lettres de relance personnalisées en **PDF**.
-La génération du PDF nécessite une connexion internet (bibliothèque jsPDF chargée en ligne).
-L'envoi reste manuel : remettez le PDF au locataire ou transmettez-le par WhatsApp ou e-mail.
+Une fois installée, l'application s'ouvre en plein écran et fonctionne sans connexion. Les bibliothèques PDF et Excel et les polices sont mises en cache après la première ouverture en ligne.
+Mise à jour : à chaque publication d'une nouvelle version, l'application installée se met à jour à l'ouverture suivante avec connexion.
 
-## États périodiques
+**Attention aux données.** Elles sont stockées sur l'appareil. Sur iPhone et iPad, l'application installée a un stockage distinct de Safari : exportez une sauvegarde depuis Safari puis importez-la dans l'application installée. Faites une sauvegarde régulière (menu Sauvegarde).
 
-L'onglet **États** édite, pour une période du jour A au jour B : tableau de bord, balance
-recettes/dépenses, loyers encaissés, mensualités en retard et dépenses. Chaque état s'exporte
-en **PDF** et en **Excel**.
+## Avertissements
 
-## Mettre à jour l'application plus tard
-
-Si vous redemandez des modifications à Claude, vous recevrez un nouveau
-fichier `index.html` : il suffit de remplacer l'ancien dans le dépôt GitHub
-(commit + push) pour que le site déployé se mette à jour. Vos données
-existantes dans le navigateur ne sont pas affectées par ce remplacement.
+- Les modèles de contrat de bail et d'état des lieux doivent être validés par un juriste ou un notaire avant usage.
+- Les montants, plannings et estimations du module Chantiers sont des aides à la décision.
