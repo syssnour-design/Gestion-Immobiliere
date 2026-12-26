@@ -40,7 +40,7 @@ L'installation exige une adresse en **https** (GitHub Pages convient). Le bouton
 - **Mac (Safari 17 ou plus récent)** : Fichier, puis « Ajouter au Dock ».
 
 Une fois installée, l'application s'ouvre en plein écran et fonctionne sans connexion. Les bibliothèques PDF et Excel et les polices sont mises en cache après la première ouverture en ligne.
-Mise à jour : à chaque publication d'une nouvelle version, l'application installée se met à jour à l'ouverture suivante avec connexion.
+**Mise à jour et icône.** Quand vous remplacez les fichiers du dépôt, l'application installée récupère la nouvelle version à l'ouverture suivante avec connexion (un bandeau propose de recharger). Les icônes sont versionnées (`icons/*-v2.png`) et le manifeste porte un identifiant stable : sur Android et ordinateur, le nom et l'icône de l'application déjà installée (y compris l'ancienne « Registre Immobilier ») se mettent à jour d'eux-mêmes, généralement sous 24 heures. Le lien « Rechercher une mise à jour » en bas de l'écran force la vérification. Sur iPhone et iPad, iOS ne change jamais l'icône : supprimez-la et ajoutez de nouveau l'application (après avoir exporté une sauvegarde). Pour la prochaine version d'icône, renommez les fichiers (`-v3`) et incrémentez `VERSION` dans `sw.js`.
 
 **Attention aux données.** Elles sont stockées sur l'appareil. Sur iPhone et iPad, l'application installée a un stockage distinct de Safari : exportez une sauvegarde depuis Safari puis importez-la dans l'application installée. Faites une sauvegarde régulière (menu Sauvegarde).
 

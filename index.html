@@ -3,14 +3,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yelley Immobilier</title>
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="manifest.webmanifest?v=9">
 <meta name="theme-color" content="#0B3C5D">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Yelley">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="icon" type="image/png" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon-v2.png">
+<link rel="icon" type="image/png" href="icons/favicon-32-v2.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
@@ -5987,7 +5987,7 @@ function chnDemo(todayIso, proprietaireId, store) {
 
 
 /* ===================== INSTALLATION (PWA) ===================== */
-var PWA = { evt: null, aide: false };
+var PWA = { evt: null, aide: false, version: '2026.12.26' };
 function pwaStandalone() {
   try { return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; } catch (e) { return false; }
 }
@@ -6024,7 +6024,30 @@ window.addEventListener('beforeinstallprompt', function (e) {
 });
 window.addEventListener('appinstalled', function () { PWA.evt = null; var s = document.getElementById('pwa-slot'); if (s) s.innerHTML = ''; });
 if (pwaActif() || (!IN_CLAUDE && /^https?:$/.test(location.protocol))) {
-  if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+  if ('serviceWorker' in navigator) {
+    var hadCtrl = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', function () { if (hadCtrl) pwaBandeau(); hadCtrl = true; });
+    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').then(function (r) { try { r.update(); } catch (e) {} }).catch(function () {}); });
+  }
+}
+/* Nouvelle version prête : bandeau discret (sans recharger d'office, pour ne pas perdre une saisie en cours) */
+function pwaBandeau() {
+  if (document.getElementById('pwa-maj')) return;
+  var d = document.createElement('div'); d.id = 'pwa-maj';
+  d.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:300;background:#0B3C5D;color:#fff;padding:10px 16px;border-radius:6px;box-shadow:0 6px 24px rgba(0,0,0,.35);font-size:14px;display:flex;gap:12px;align-items:center;max-width:92vw;';
+  d.innerHTML = '<span>Une nouvelle version de Yelley Immobilier est prête.</span><button class="btn btn-sm" style="background:#fff;border-color:#fff;color:#0B3C5D;" onclick="location.reload()">Recharger</button><button class="btn btn-sm btn-ghost" style="color:#fff;" onclick="this.parentNode.remove()">Plus tard</button>';
+  document.body.appendChild(d);
+}
+/* Forcer la recherche d'une mise à jour (nouveau code, nouvelles icônes) et recharger */
+async function pwaMiseAJour() {
+  try {
+    if ('serviceWorker' in navigator) { var rs = await navigator.serviceWorker.getRegistrations(); for (var i = 0; i < rs.length; i++) { try { await rs[i].update(); } catch (e) {} } }
+    if (window.caches) { var ks = await caches.keys(); await Promise.all(ks.map(function (k) { return caches.delete(k); })); }
+  } catch (e) {}
+  location.reload();
+}
+function pwaPied() {
+  return (!IN_CLAUDE && /^https?:$/.test(location.protocol)) ? ' &middot; version ' + PWA.version + ' &middot; <a href="#" onclick="pwaMiseAJour();return false;">Rechercher une mise à jour</a>' : '';
 }
 /* raccourcis du manifeste : ?tab=chantier */
 (function () {
@@ -6413,7 +6436,7 @@ function render() {
   var html = renderTopbar() + '<div class="section">' + content + '</div>';
   if (flag) html += '<div class="save-flag no-print">' + esc(flag) + '</div>';
   html += '<footer class="hint no-print">Yelley Immobilier &middot; ' +
-    (IN_CLAUDE ? 'données propres à cet artefact' : 'données enregistrées localement dans ce navigateur') + '</footer>';
+    (IN_CLAUDE ? 'données propres à cet artefact' : 'données enregistrées localement dans ce navigateur') + pwaPied() + '</footer>';
   html += renderQuittanceModal();
   html += renderRelanceModal();
   html += renderAvisModal();
